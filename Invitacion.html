@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invitación de Cumpleaños</title>
+  <meta name="description" content="Invitación digital interactiva para cumpleaños infantil." />
+  <style>
+    :root{
+      --bg1:#9ad8ff;
+      --bg2:#ffe6a7;
+      --ink:#1b1b1b;
+      --card:#ffffffcc;
+      --shadow: 0 18px 40px rgba(0,0,0,.18);
+      --accent:#ff4fa3;
+      --accent2:#6b5bff;
+      --good:#19c37d;
+      --radius:22px;
+      --safe: env(safe-area-inset-bottom, 0px);
+      --safeT: env(safe-area-inset-top, 0px);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background:
+        radial-gradient(1000px 600px at 20% 10%, rgba(255,255,255,.55), transparent 60%),
+        radial-gradient(900px 500px at 80% 0%, rgba(255,255,255,.45), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+      padding-bottom:calc(18px + var(--safe));
+    }
+
+    /* Top sparkle */
+    .sparkles{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.45;
+      filter: blur(.2px);
+      background-image:
+        radial-gradient(2px 2px at 10% 20%, #fff, transparent 60%),
+        radial-gradient(2px 2px at 70% 10%, #fff, transparent 60%),
+        radial-gradient(1.5px 1.5px at 40% 35%, #fff, transparent 60%),
+        radial-gradient(2px 2px at 85% 30%, #fff, transparent 60%),
+        radial-gradient(1.5px 1.5px at 20% 60%, #fff, transparent 60%),
+        radial-gradient(2px 2px at 55% 70%, #fff, transparent 60%),
+        radial-gradient(2px 2px at 90% 75%, #fff, transparent 60%);
+      animation: twinkle 4.5s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle{ from{opacity:.25} to{opacity:.6} }
+
+    header{
+      padding: calc(18px + var(--safeT)) 18px 12px;
+      text-align:center;
+      position:relative;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.6);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 24px rgba(0,0,0,.12);
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .badge .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 6px rgba(255,79,163,.16);
+    }
+
+    .wrap{
+      width:min(980px, 100%);
+      margin:0 auto;
+      padding: 0 14px 18px;
+      display:grid;
+      gap:14px;
+    }
+
+    .hero{
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.45));
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .hero-top{
+      padding: 14px 14px 8px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .title{
+      text-align:left;
+      padding: 6px 2px;
+    }
+    .title h1{
+      margin:0;
+      font-size: clamp(24px, 5vw, 40px);
+      line-height:1.05;
+      letter-spacing:-.5px;
+    }
+    .title p{
+      margin:6px 0 0;
+      font-size: 14px;
+      opacity:.85;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.7);
+      box-shadow: 0 8px 18px rgba(0,0,0,.10);
+      font-weight:700;
+      font-size:13px;
+      white-space:nowrap;
+    }
+
+    /* Scene */
+    .scene{
+      position:relative;
+      height: 360px;
+      height: min(360px, 56vh);
+      overflow:hidden;
+      border-top: 1px solid rgba(0,0,0,.06);
+      touch-action: none; /* helps drag */
+    }
+    .sky{
+      position:absolute; inset:0;
+      background:
+        radial-gradient(900px 380px at 50% 0%, rgba(255,255,255,.7), transparent 55%),
+        linear-gradient(180deg, rgba(154,216,255,.7), rgba(255,230,167,.55));
+    }
+    .grass{
+      position:absolute; left:-10%; right:-10%; bottom:-30px;
+      height: 45%;
+      border-radius: 50% 50% 0 0;
+      background: radial-gradient(700px 240px at 50% 0%, rgba(255,255,255,.35), transparent 55%),
+                  linear-gradient(180deg, #7ee38c, #45c36a);
+      filter:saturate(1.05);
+      box-shadow: inset 0 20px 60px rgba(0,0,0,.12);
+    }
+    .cloud{
+      position:absolute;
+      width: 120px; height: 46px;
+      background: rgba(255,255,255,.85);
+      border-radius: 999px;
+      box-shadow:
+        28px -16px 0 0 rgba(255,255,255,.8),
+        60px -6px 0 0 rgba(255,255,255,.82),
+        82px 10px 0 0 rgba(255,255,255,.78);
+      filter: blur(.1px);
+      opacity:.9;
+      animation: drift 18s linear infinite;
+    }
+    .cloud.c2{ transform: scale(.85); opacity:.8; animation-duration: 24s; }
+    .cloud.c3{ transform: scale(.7); opacity:.75; animation-duration: 28s; }
+    @keyframes drift{
+      from{ transform: translateX(-140px) }
+      to{ transform: translateX(calc(100vw + 200px)) }
+    }
+
+    /* Interactive elements */
+    .balloon{
+      position:absolute;
+      width: 64px; height: 84px;
+      border-radius: 999px 999px 999px 999px;
+      background: radial-gradient(18px 18px at 30% 25%, rgba(255,255,255,.85), rgba(255,255,255,0) 65%),
+                  linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 16px 26px rgba(0,0,0,.15);
+      cursor:pointer;
+      transition: transform .18s ease;
+    }
+    .balloon:active{ transform: scale(.96) }
+    .balloon::after{
+      content:"";
+      position:absolute;
+      left:50%; bottom:-26px;
+      width:2px; height:34px;
+      background: rgba(0,0,0,.2);
+      transform: translateX(-50%);
+    }
+    .balloon .knot{
+      position:absolute;
+      left:50%; bottom:-6px;
+      width:14px; height:10px;
+      background: rgba(0,0,0,.12);
+      border-radius: 2px 2px 10px 10px;
+      transform: translateX(-50%) rotate(12deg);
+    }
+
+    .cake{
+      position:absolute;
+      left: 50%;
+      bottom: 38px;
+      transform: translateX(-50%);
+      width: 210px;
+      height: 140px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fff, #ffe7f2);
+      box-shadow: 0 18px 38px rgba(0,0,0,.18);
+      border: 1px solid rgba(0,0,0,.06);
+    }
+    .cake .layer{
+      position:absolute; left:10px; right:10px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ffd1e6, #ffb6d8);
+      top: 52px;
+      box-shadow: inset 0 10px 18px rgba(255,255,255,.35);
+    }
+    .cake .icing{
+      position:absolute; left:0; right:0; top:0;
+      height: 56px;
+      border-radius: 18px 18px 14px 14px;
+      background:
+        radial-gradient(14px 10px at 10% 95%, #fff, rgba(255,255,255,0) 70%),
+        radial-gradient(14px 10px at 28% 100%, #fff, rgba(255,255,255,0) 70%),
+        radial-gradient(14px 10px at 46% 92%, #fff, rgba(255,255,255,0) 70%),
+        radial-gradient(14px 10px at 64% 102%, #fff, rgba(255,255,255,0) 70%),
+        radial-gradient(14px 10px at 82% 94%, #fff, rgba(255,255,255,0) 70%),
+        linear-gradient(180deg, #ffffff, #fff2f7);
+      overflow:hidden;
+      box-shadow: inset 0 -10px 18px rgba(0,0,0,.06);
+    }
+
+    .candles{
+      position:absolute;
+      top:-26px;
+      left:50%;
+      transform: translateX(-50%);
+      display:flex;
+      gap:10px;
+    }
+    .candle{
+      width: 10px; height: 34px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #ffd45c, #ff7a00);
+      position:relative;
+      box-shadow: 0 10px 14px rgba(0,0,0,.12);
+      cursor:pointer;
+      touch-action: manipulation;
+    }
+    .candle::before{
+      content:"";
+      position:absolute;
+      top:-8px; left:50%;
+      width: 10px; height: 10px;
+      border-radius:999px;
+      background: rgba(0,0,0,.18);
+      transform: translateX(-50%);
+      filter: blur(.2px);
+    }
+    .flame{
+      position:absolute;
+      top:-22px; left:50%;
+      width: 14px; height: 18px;
+      transform: translateX(-50%);
+      border-radius: 999px 999px 999px 999px;
+      background: radial-gradient(10px 10px at 45% 60%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%),
+                  linear-gradient(180deg, #fff2a8, #ff7a00);
+      filter: drop-shadow(0 8px 10px rgba(255,122,0,.25));
+      opacity:0;
+      animation: flicker .55s ease-in-out infinite alternate;
+    }
+    .candle.on .flame{ opacity:1; }
+    @keyframes flicker{ from{ transform: translateX(-50%) scale(.95) } to{ transform: translateX(-50%) scale(1.06) } }
+
+    .gift{
+      position:absolute;
+      bottom: 46px;
+      left: 16%;
+      width: 92px;
+      height: 86px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #6b5bff, #19c37d);
+      box-shadow: 0 16px 30px rgba(0,0,0,.18);
+      border: 1px solid rgba(0,0,0,.06);
+      cursor:grab;
+      user-select:none;
+      touch-action:none;
+    }
+    .gift:active{ cursor:grabbing }
+    .gift::before{
+      content:"";
+      position:absolute; left:0; right:0; top:36px;
+      height: 12px;
+      background: rgba(255,255,255,.7);
+      opacity:.55;
+    }
+    .gift::after{
+      content:"";
+      position:absolute; top:0; bottom:0; left:40px;
+      width: 12px;
+      background: rgba(255,255,255,.7);
+      opacity:.55;
+    }
+    .bow{
+      position:absolute;
+      top:-14px; left:50%;
+      transform: translateX(-50%);
+      width: 44px; height: 24px;
+      display:flex;
+      gap:6px;
+      pointer-events:none;
+    }
+    .bow span{
+      flex:1;
+      background: rgba(255,255,255,.85);
+      border-radius: 999px 999px 999px 999px;
+      transform: rotate(18deg);
+      box-shadow: 0 10px 16px rgba(0,0,0,.12);
+    }
+    .bow span:last-child{ transform: rotate(-18deg) }
+
+    .hint{
+      position:absolute;
+      left:50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.75);
+      box-shadow: 0 10px 22px rgba(0,0,0,.12);
+      opacity:.95;
+    }
+
+    /* Info cards */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 760px){
+      .grid{ grid-template-columns: 1.1fr .9fr; }
+    }
+    .card{
+      border-radius: var(--radius);
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      border: 1px solid rgba(0,0,0,.06);
+    }
+    .card h2{
+      margin:0 0 8px;
+      font-size: 18px;
+      letter-spacing:-.2px;
+    }
+    .meta{
+      display:grid;
+      gap:10px;
+    }
+    .row{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+    }
+    .icon{
+      width: 36px; height: 36px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.85);
+      display:grid;
+      place-items:center;
+      box-shadow: 0 10px 18px rgba(0,0,0,.10);
+      flex: 0 0 auto;
+    }
+    .label{
+      font-weight:800;
+      font-size: 13px;
+      margin:0;
+    }
+    .value{
+      margin:2px 0 0;
+      opacity:.9;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+    }
+    .btn{
+      border:0;
+      border-radius: 999px;
+      padding: 12px 14px;
+      font-weight:800;
+      font-size: 14px;
+      cursor:pointer;
+      box-shadow: 0 14px 26px rgba(0,0,0,.16);
+      background: rgba(255,255,255,.9);
+      color: var(--ink);
+      transition: transform .12s ease, filter .12s ease;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      touch-action: manipulation;
+    }
+    .btn:active{ transform: translateY(1px) scale(.99) }
+    .btn.primary{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:#fff;
+    }
+    .btn.ok{
+      background: linear-gradient(135deg, var(--good), #4fd7ff);
+      color:#08311f;
+    }
+    .small{
+      font-size: 12px;
+      opacity: .8;
+      margin: 10px 0 0;
+      line-height:1.35;
+    }
+
+    /* Confetti canvas */
+    #fx{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+    }
+
+    /* Popup */
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom: calc(14px + var(--safe));
+      transform: translateX(-50%);
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(10px);
+      border-radius: 999px;
+      padding: 10px 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.18);
+      border: 1px solid rgba(0,0,0,.06);
+      font-weight:800;
+      font-size: 13px;
+      opacity:0;
+      transition: opacity .22s ease, transform .22s ease;
+      pointer-events:none;
+    }
+    .toast.show{
+      opacity:1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .cloud{ animation:none }
+      .sparkles{ animation:none }
+      .flame{ animation:none }
+      .btn{ transition:none }
+      .balloon{ transition:none }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sparkles" aria-hidden="true"></div>
+  <canvas id="fx"></canvas>
+
+  <header>
+    <div class="badge">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="badgeText">¡Estás invitado!</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-label="Invitación interactiva">
+      <div class="hero-top">
+        <div class="title">
+          <h1 id="headline">Cumple de Martina</h1>
+          <p id="subline">Toca los globos 🎈 · Enciende las velas 🕯️ · Arrastra el regalo 🎁</p>
+        </div>
+        <div class="chip" id="ageChip">🎂 6 años</div>
+      </div>
+
+      <div class="scene" id="scene">
+        <div class="sky"></div>
+
+        <div class="cloud" style="top:22px; left:-140px;"></div>
+        <div class="cloud c2" style="top:70px; left:-220px;"></div>
+        <div class="cloud c3" style="top:40px; left:-320px;"></div>
+
+        <div class="balloon" data-balloon="1" style="top:90px; left:12%;">
+          <div class="knot"></div>
+        </div>
+        <div class="balloon" data-balloon="2" style="top:120px; left:30%; transform: scale(.92); background: radial-gradient(18px 18px at 30% 25%, rgba(255,255,255,.85), rgba(255,255,255,0) 65%), linear-gradient(135deg, #ffcc00, #ff4fa3);">
+          <div class="knot"></div>
+        </div>
+        <div class="balloon" data-balloon="3" style="top:80px; left:74%; transform: scale(.88); background: radial-gradient(18px 18px at 30% 25%, rgba(255,255,255,.85), rgba(255,255,255,0) 65%), linear-gradient(135deg, #19c37d, #6b5bff);">
+          <div class="knot"></div>
+        </div>
+
+        <div class="gift" id="gift" role="button" aria-label="Regalo arrastrable">
+          <div class="bow"><span></span><span></span></div>
+        </div>
+
+        <div class="cake" aria-label="Tarta">
+          <div class="icing"></div>
+          <div class="layer"></div>
+          <div class="candles" id="candles">
+            <div class="candle" aria-label="Vela 1"><div class="flame"></div></div>
+            <div class="candle" aria-label="Vela 2"><div class="flame"></div></div>
+            <div class="candle" aria-label="Vela 3"><div class="flame"></div></div>
+            <div class="candle" aria-label="Vela 4"><div class="flame"></div></div>
+          </div>
+        </div>
+
+        <div class="grass"></div>
+        <div class="hint" id="hint">Tip: toca un globo para 🎉</div>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Información del evento">
+      <div class="card">
+        <h2>Detalles del cumple</h2>
+        <div class="meta">
+          <div class="row">
+            <div class="icon" aria-hidden="true">📅</div>
+            <div>
+              <p class="label">Día</p>
+              <p class="value" id="dateText">Sábado, 12 de abril</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="icon" aria-hidden="true">⏰</div>
+            <div>
+              <p class="label">Hora</p>
+              <p class="value" id="timeText">17:00</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="icon" aria-hidden="true">📍</div>
+            <div>
+              <p class="label">Lugar</p>
+              <p class="value" id="placeText">Parque de Bolas “La Aventura”, Calle Alegría 123</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" id="mapsBtn" href="#" target="_blank" rel="noopener">🗺️ Ver mapa</a>
+          <button class="btn ok" id="saveBtn" type="button">💾 Guardar fecha</button>
+          <button class="btn primary" id="rsvpBtn" type="button">✅ Confirmar</button>
+        </div>
+
+        <p class="small" id="noteText">*Trae calcetines antideslizantes. Si hay alergias, avísanos al confirmar.*</p>
+      </div>
+
+      <div class="card">
+        <h2>Mensaje</h2>
+        <p style="margin:0; opacity:.9; line-height:1.45" id="messageText">
+          ¡Ven a celebrar conmigo! Habrá juegos, merienda y mucha diversión. 🥳
+        </p>
+
+        <div style="height:12px"></div>
+
+        <h2>Para papás/mamás</h2>
+        <p style="margin:0; opacity:.9; line-height:1.45" id="parentsText">
+          Puedes confirmar por WhatsApp. Si quieres quedarte durante el cumple, habrá una zona para adultos.
+        </p>
+
+        <div class="actions">
+          <a class="btn primary" id="waBtn" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="btn" id="callBtn" href="#">📞 Llamar</a>
+        </div>
+
+        <p class="small">Consejo para vender: cambia colores, tipografía y escenario para crear varias “temáticas” (piratas, espacio, unicornio…).</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">🎉 ¡Confeti!</div>
+
+  <script>
+    // ========= CONFIG (solo edita esto para personalizar) =========
+    const CONFIG = {
+      invitacionTitulo: "Cumple de Martina",
+      edad: 6,
+      subtitulo: "Toca los globos 🎈 · Enciende las velas 🕯️ · Arrastra el regalo 🎁",
+      fechaTexto: "Sábado, 12 de abril",
+      horaTexto: "17:00",
+      lugarTexto: "Parque de Bolas “La Aventura”, Calle Alegría 123",
+      nota: "*Trae calcetines antideslizantes. Si hay alergias, avísanos al confirmar.*",
+      mensaje: "¡Ven a celebrar conmigo! Habrá juegos, merienda y mucha diversión. 🥳",
+      mensajePadres: "Puedes confirmar por WhatsApp. Si quieres quedarte durante el cumple, habrá una zona para adultos.",
+      // enlaces de contacto
+      telefono: "+34123456789", // formato internacional recomendado
+      whatsapp: "+34123456789",
+      mapsQuery: "Parque de Bolas La Aventura Calle Alegría 123",
+      // RSVP: nombre del cumpleañer@ para el texto de confirmación
+      cumpleNombre: "Martina"
+    };
+
+    // ========= Bind config to UI =========
+    const $ = (s)=>document.querySelector(s);
+    $("#headline").textContent = CONFIG.invitacionTitulo;
+    $("#ageChip").textContent = `🎂 ${CONFIG.edad} años`;
+    $("#subline").textContent = CONFIG.subtitulo;
+    $("#dateText").textContent = CONFIG.fechaTexto;
+    $("#timeText").textContent = CONFIG.horaTexto;
+    $("#placeText").textContent = CONFIG.lugarTexto;
+    $("#noteText").textContent = CONFIG.nota;
+    $("#messageText").textContent = CONFIG.mensaje;
+    $("#parentsText").textContent = CONFIG.mensajePadres;
+
+    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.mapsQuery)}`;
+    $("#mapsBtn").href = mapsUrl;
+
+    const telHref = `tel:${CONFIG.telefono.replace(/\s+/g,"")}`;
+    $("#callBtn").href = telHref;
+
+    // WhatsApp deep link (móvil)
+    const baseWA = "https://wa.me/";
+    const waNumber = CONFIG.whatsapp.replace(/[^\d]/g, "");
+    const makeWAText = (extra="") => encodeURIComponent(
+      `¡Hola! Confirmo asistencia al cumple de ${CONFIG.cumpleNombre}. ${extra}`.trim()
+    );
+    $("#waBtn").href = `${baseWA}${waNumber}?text=${makeWAText("")}`;
+
+    // ========= Toast =========
+    let toastTimer = null;
+    function toast(msg){
+      const t = $("#toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>t.classList.remove("show"), 1400);
+    }
+
+    // ========= Balloons: pop =========
+    function popBalloon(el){
+      if(el.dataset.popped === "1") return;
+      el.dataset.popped = "1";
+      // burst animation
+      el.animate([
+        { transform: getComputedStyle(el).transform === "none" ? "scale(1)" : getComputedStyle(el).transform, opacity: 1 },
+        { transform: "scale(1.25)", opacity: 0 }
+      ], { duration: 260, easing: "cubic-bezier(.2,.9,.2,1)" });
+      // remove after
+      setTimeout(()=> el.remove(), 240);
+      burstConfettiAt(el.getBoundingClientRect().left + el.offsetWidth/2, el.getBoundingClientRect().top + el.offsetHeight/2, 26);
+      toast("🎈 ¡Pum!");
+    }
+
+    document.querySelectorAll(".balloon").forEach(b=>{
+      b.addEventListener("click", ()=>popBalloon(b), {passive:true});
+      b.addEventListener("touchend", (e)=>{ e.preventDefault(); popBalloon(b); }, {passive:false});
+    });
+
+    // ========= Candles: toggle =========
+    const candles = Array.from(document.querySelectorAll(".candle"));
+    candles.forEach((c, idx)=>{
+      c.addEventListener("click", ()=>{
+        c.classList.toggle("on");
+        toast(c.classList.contains("on") ? "🕯️ ¡Encendida!" : "🌬️ ¡Soplada!");
+        // tiny burst
+        const r = c.getBoundingClientRect();
+        burstConfettiAt(r.left + r.width/2, r.top, 10);
+      }, {passive:true});
+    });
+
+    // ========= Gift: drag =========
+    const gift = $("#gift");
+    const scene = $("#scene");
+    let dragging = false;
+    let startX=0, startY=0, origX=0, origY=0;
+
+    function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+    function getTranslate(el){
+      const st = getComputedStyle(el).transform;
+      if(st === "none") return {x:0,y:0};
+      const m = new DOMMatrixReadOnly(st);
+      return {x:m.m41, y:m.m42};
+    }
+
+    function pointerDown(e){
+      dragging = true;
+      gift.setPointerCapture?.(e.pointerId);
+      const t = getTranslate(gift);
+      origX = t.x; origY = t.y;
+      startX = e.clientX; startY = e.clientY;
+      toast("🎁 ¡Arrástrame!");
+    }
+    function pointerMove(e){
+      if(!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+
+      // bounds inside scene
+      const sceneRect = scene.getBoundingClientRect();
+      const giftRect = gift.getBoundingClientRect();
+      const nextX = origX + dx;
+      const nextY = origY + dy;
+
+      // approximate bounds using current position
+      const maxLeft = (sceneRect.width/2) - (giftRect.width/2) - 16;
+      const minLeft = -maxLeft;
+      const maxTop = 60;
+      const minTop = -140;
+
+      const cx = clamp(nextX, minLeft, maxLeft);
+      const cy = clamp(nextY, minTop, maxTop);
+
+      gift.style.transform = `translate(${cx}px, ${cy}px)`;
+    }
+    function pointerUp(e){
+      if(!dragging) return;
+      dragging = false;
+      // "open" effect if near cake
+      const g = gift.getBoundingClientRect();
+      const cake = document.querySelector(".cake").getBoundingClientRect();
+      const nearCake =
+        Math.abs((g.left+g.width/2) - (cake.left+cake.width/2)) < 90 &&
+        Math.abs((g.top+g.height/2) - (cake.top+cake.height/2)) < 90;
+
+      if(nearCake){
+        burstConfettiAt(cake.left + cake.width/2, cake.top + 40, 70);
+        toast("🎉 ¡Sorpresa!");
+      }
+    }
+
+    // Pointer Events for modern mobile
+    gift.addEventListener("pointerdown", pointerDown);
+    window.addEventListener("pointermove", pointerMove, {passive:true});
+    window.addEventListener("pointerup", pointerUp, {passive:true});
+
+    // ========= RSVP + Confetti =========
+    $("#rsvpBtn").addEventListener("click", ()=>{
+      fireConfetti();
+      toast("✅ ¡Gracias!");
+      // open WhatsApp with a slightly richer text
+      const extra = "¿Cuántos peques van? (Responde con un número) 😊";
+      const url = `${baseWA}${waNumber}?text=${makeWAText(extra)}`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    // ========= Save to calendar (simple .ics download) =========
+    $("#saveBtn").addEventListener("click", ()=>{
+      // This is intentionally simple for a template.
+      // If you want: parse real dates and timezones from a date picker.
+      const now = new Date();
+      const pad = (n)=> String(n).padStart(2,"0");
+      const dtstamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth()+1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}${pad(now.getUTCSeconds())}Z`;
+      // Placeholder start/end - can be edited by client
+      const ics =
+`BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitacion Infantil//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:${dtstamp}-cumple@invitacion
+DTSTAMP:${dtstamp}
+SUMMARY:${CONFIG.invitacionTitulo}
+DESCRIPTION:${CONFIG.lugarTexto.replace(/\n/g," ")}\\n\\n${CONFIG.nota.replace(/\*/g,"")}
+LOCATION:${CONFIG.lugarTexto.replace(/\n/g," ")}
+END:VEVENT
+END:VCALENDAR`;
+
+      const blob = new Blob([ics], {type:"text/calendar;charset=utf-8"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "cumple.ics";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      toast("💾 Archivo .ics listo");
+    });
+
+    // ========= Confetti engine (canvas) =========
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d");
+    let W=0,H=0;
+    function resize(){
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = canvas.width = Math.floor(innerWidth * dpr);
+      H = canvas.height = Math.floor(innerHeight * dpr);
+      canvas.style.width = innerWidth + "px";
+      canvas.style.height = innerHeight + "px";
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    window.addEventListener("resize", resize, {passive:true});
+    resize();
+
+    const pieces = [];
+    function rnd(min,max){ return Math.random()*(max-min)+min; }
+
+    function burstConfettiAt(x,y,count){
+      for(let i=0;i<count;i++){
+        pieces.push({
+          x, y,
+          vx: rnd(-4.2,4.2),
+          vy: rnd(-6.5,-2.0),
+          g: rnd(0.10,0.18),
+          r: rnd(2,4.6),
+          a: 1,
+          rot: rnd(0,Math.PI*2),
+          vr: rnd(-.18,.18)
+        });
+      }
+    }
+
+    function fireConfetti(){
+      burstConfettiAt(innerWidth*0.25, innerHeight*0.25, 70);
+      burstConfettiAt(innerWidth*0.75, innerHeight*0.25, 70);
+      burstConfettiAt(innerWidth*0.50, innerHeight*0.22, 90);
+    }
+
+    let animating = false;
+    function tick(){
+      animating = true;
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+      for(let i=pieces.length-1;i>=0;i--){
+        const p = pieces[i];
+        p.vy += p.g;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        p.a *= 0.988;
+        // draw
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.a));
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        // no fixed colors; use gradients based on position for a playful look
+        const g = ctx.createLinearGradient(-6,-6,6,6);
+        g.addColorStop(0, `hsla(${(p.x+p.y)%360}, 90%, 60%, 1)`);
+        g.addColorStop(1, `hsla(${(p.x*2+p.y)%360}, 90%, 55%, 1)`);
+        ctx.fillStyle = g;
+        ctx.fillRect(-p.r, -p.r, p.r*2.2, p.r*1.6);
+        ctx.restore();
+
+        if(p.y > innerHeight + 40 || p.a < 0.05) pieces.splice(i,1);
+      }
+      if(pieces.length) requestAnimationFrame(tick);
+      else animating = false;
+    }
+
+    function ensureAnim(){
+      if(!animating) requestAnimationFrame(tick);
+    }
+    // Hook: ensure canvas anim runs when pieces added
+    const _push = pieces.push.bind(pieces);
+    pieces.push = function(...args){ const r = _push(...args); ensureAnim(); return r; };
+
+    // Small onboarding confetti after load
+    setTimeout(()=>{ burstConfettiAt(innerWidth*0.5, innerHeight*0.32, 40); toast("✨ ¡Hola!"); }, 600);
+
+    // Accessibility: hint changes
+    const hints = [
+      "Tip: toca un globo para 🎉",
+      "Tip: enciende las velas 🕯️",
+      "Tip: arrastra el regalo 🎁",
+      "Tip: pulsa Confirmar ✅"
+    ];
+    let hi=0;
+    setInterval(()=>{
+      hi = (hi+1)%hints.length;
+      $("#hint").textContent = hints[hi];
+    }, 3500);
+  </script>
+</body>
+</html>
